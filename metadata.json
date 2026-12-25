@@ -1,0 +1,6 @@
+{
+  "name": "macOS Sequoia Desktop",
+  "description": "Interactive macOS Sonoma/Sequoia desktop environment with boot sequence, lock screen, window manager, dock, control center, Spotlight, and built-in apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

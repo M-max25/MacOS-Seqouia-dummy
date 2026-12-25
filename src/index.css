@@ -1,0 +1,623 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-macos: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+    --font-mono-mac: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Custom inline SVG macOS cursor set */
+    --cursor-mac-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M5 3L5 19.5L9.4 15.2L12.3 21.3L14.8 20.1L11.9 14L17.6 14Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 3, auto;
+    --cursor-mac-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M9 2.5C8.1 2.5 7.4 3.2 7.4 4.1V12.2L5.3 10.6C4.6 10 3.5 10.2 3 10.9C2.5 11.6 2.7 12.6 3.4 13.1L8.4 17.8C9.2 18.6 10.3 19.5 11.6 19.5H16.2C18 19.5 19.4 18.1 19.4 16.3V10.5C19.4 9.7 18.8 9 18 9C17.6 9 17.2 9.1 16.9 9.4C16.7 8.7 16.1 8.2 15.3 8.2C14.9 8.2 14.5 8.4 14.2 8.7C14 8 13.3 7.5 12.5 7.5C12.1 7.5 11.7 7.7 11.4 8V4.1C11.4 3.2 10.7 2.5 9.8 2.5H9Z' fill='%23ffffff' stroke='%23000000' stroke-width='1.4' stroke-linejoin='round'/></svg>") 8 2, pointer;
+    --cursor-mac-text: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M9 4H15M9 20H15M12 4V20' stroke='%23000000' stroke-width='2.6' stroke-linecap='round'/><path d='M9 4H15M9 20H15M12 4V20' stroke='%23ffffff' stroke-width='1.1' stroke-linecap='round'/></svg>") 12 12, text;
+    --cursor-mac-nwse: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M5 5H11L8.5 7.5L16.5 15.5L19 13V19H13L15.5 16.5L7.5 8.5L5 11Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/></svg>") 12 12, nwse-resize;
+    --cursor-mac-ew: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 12L7.5 7.5V10.5H16.5V7.5L21 12L16.5 16.5V13.5H7.5V16.5Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/></svg>") 12 12, ew-resize;
+    --cursor-mac-ns: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 3L16.5 7.5H13.5V16.5H16.5L12 21L7.5 16.5H10.5V7.5H7.5Z' fill='%23000000' stroke='%23ffffff' stroke-width='1.3' stroke-linejoin='round'/></svg>") 12 12, ns-resize;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-macos);
+    cursor: var(--cursor-mac-arrow);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a,
+  button,
+  [role="button"],
+  [role="menuitem"],
+  [role="switch"],
+  select,
+  summary,
+  input[type="range"],
+  .cursor-pointer {
+    cursor: var(--cursor-mac-pointer);
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input:not([type]),
+  textarea,
+  [contenteditable="true"],
+  .cursor-text {
+    cursor: var(--cursor-mac-text);
+  }
+}
+
+.cursor-nwse-resize {
+  cursor: var(--cursor-mac-nwse);
+}
+
+.cursor-ew-resize {
+  cursor: var(--cursor-mac-ew);
+}
+
+.cursor-ns-resize {
+  cursor: var(--cursor-mac-ns);
+}
+
+.font-macos {
+  font-family: var(--font-macos);
+}
+
+.font-mono-mac {
+  font-family: var(--font-mono-mac);
+}
+
+/* Native macOS subtle scrollbars inside app panes */
+.mac-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mac-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mac-scroll::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.35);
+  border-radius: 9999px;
+}
+
+.mac-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.55);
+}
+
+@keyframes mac-window-open {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mac-window-close {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.92);
+    filter: blur(2px);
+  }
+}
+
+@keyframes mac-genie-minimize {
+  0% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: perspective(900px) translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+  }
+  32% {
+    opacity: 0.98;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      calc(var(--genie-tip-x, 50%) + 32%) 100%,
+      calc(var(--genie-tip-x, 50%) - 32%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.18), calc(var(--genie-ty, 360px) * 0.22), 0)
+      scale(0.9, 0.88)
+      skewX(calc(var(--genie-skew, 0deg) * 0.45));
+  }
+  68% {
+    opacity: 0.9;
+    clip-path: polygon(
+      calc(var(--genie-tip-x, 50%) - 26%) 0%,
+      calc(var(--genie-tip-x, 50%) + 26%) 0%,
+      calc(var(--genie-tip-x, 50%) + 7%) 100%,
+      calc(var(--genie-tip-x, 50%) - 7%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.66), calc(var(--genie-ty, 360px) * 0.68), 0)
+      scale(0.46, 0.56)
+      skewX(var(--genie-skew, 0deg));
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(
+      calc(var(--genie-tip-x, 50%) - 8%) 0%,
+      calc(var(--genie-tip-x, 50%) + 8%) 0%,
+      calc(var(--genie-tip-x, 50%) + 2%) 100%,
+      calc(var(--genie-tip-x, 50%) - 2%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(var(--genie-tx, 0px), var(--genie-ty, 360px), 0)
+      scale(0.06, 0.08)
+      skewX(calc(var(--genie-skew, 0deg) * 0.6));
+  }
+}
+
+@keyframes mac-genie-restore {
+  0% {
+    opacity: 0;
+    clip-path: polygon(
+      calc(var(--genie-tip-x, 50%) - 8%) 0%,
+      calc(var(--genie-tip-x, 50%) + 8%) 0%,
+      calc(var(--genie-tip-x, 50%) + 2%) 100%,
+      calc(var(--genie-tip-x, 50%) - 2%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(var(--genie-tx, 0px), var(--genie-ty, 360px), 0)
+      scale(0.06, 0.08)
+      skewX(calc(var(--genie-skew, 0deg) * 0.6));
+  }
+  36% {
+    opacity: 0.92;
+    clip-path: polygon(
+      calc(var(--genie-tip-x, 50%) - 30%) 0%,
+      calc(var(--genie-tip-x, 50%) + 30%) 0%,
+      calc(var(--genie-tip-x, 50%) + 12%) 100%,
+      calc(var(--genie-tip-x, 50%) - 12%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.52), calc(var(--genie-ty, 360px) * 0.55), 0)
+      scale(0.56, 0.66)
+      skewX(var(--genie-skew, 0deg));
+  }
+  72% {
+    opacity: 0.98;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      calc(var(--genie-tip-x, 50%) + 36%) 100%,
+      calc(var(--genie-tip-x, 50%) - 36%) 100%
+    );
+    transform: perspective(900px)
+      translate3d(calc(var(--genie-tx, 0px) * 0.14), calc(var(--genie-ty, 360px) * 0.18), 0)
+      scale(0.94, 0.92)
+      skewX(calc(var(--genie-skew, 0deg) * 0.35));
+  }
+  100% {
+    opacity: 1;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: perspective(900px) translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+  }
+}
+
+@keyframes mac-scale-minimize {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--genie-tx, 0px), var(--genie-ty, 360px), 0) scale(0.08);
+  }
+}
+
+@keyframes mac-scale-restore {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--genie-tx, 0px), var(--genie-ty, 360px), 0) scale(0.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes mac-dock-land {
+  0% { transform: scale(1) translateY(0); }
+  35% { transform: scale(1.16, 0.88) translateY(3px); }
+  70% { transform: scale(0.96, 1.08) translateY(-6px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes mac-popover-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes mac-dock-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  28% {
+    transform: translateY(-20px);
+  }
+  52% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(-10px);
+  }
+  88% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes keynote-dissolve {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes keynote-push {
+  0% {
+    opacity: 0;
+    transform: translateX(64px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes keynote-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-mac-window-open {
+  animation: mac-window-open 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-mac-window-close {
+  animation: mac-window-close 175ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.animate-mac-genie-out {
+  animation: mac-genie-minimize 420ms cubic-bezier(0.32, 0.08, 0.24, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity, clip-path;
+}
+
+.animate-mac-genie-in {
+  animation: mac-genie-restore 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity, clip-path;
+}
+
+.animate-mac-scale-out {
+  animation: mac-scale-minimize 280ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.animate-mac-scale-in {
+  animation: mac-scale-restore 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.mac-window-geom-transition {
+  transition:
+    left 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+.animate-mac-popover {
+  animation: mac-popover-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dock-bounce {
+  animation: mac-dock-bounce 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-dock-land {
+  animation: mac-dock-land 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-keynote-dissolve {
+  animation: keynote-dissolve 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-keynote-push {
+  animation: keynote-push 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-keynote-zoom {
+  animation: keynote-zoom 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes siri-orb-pulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1) saturate(1.1);
+  }
+  50% {
+    transform: scale(1.08) rotate(180deg);
+    filter: brightness(1.15) saturate(1.3);
+  }
+}
+
+@keyframes siri-wave-bar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes mac-toast-in {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-siri-orb {
+  animation: siri-orb-pulse 4.8s ease-in-out infinite;
+}
+
+.animate-siri-wave {
+  animation: siri-wave-bar 720ms ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-mac-toast {
+  animation: mac-toast-in 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Liquid-Glass 3D Fluid Wave Welcome Backdrop */
+@keyframes liquid-wave-drift-slow {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50% { transform: translate3d(2.2%, -1.8%, 0) scale(1.03); }
+}
+
+@keyframes liquid-wave-drift-mid {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1.01); }
+  50% { transform: translate3d(-2.5%, 2%, 0) scale(1.04); }
+}
+
+@keyframes liquid-wave-drift-fast {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50% { transform: translate3d(1.8%, 1.6%, 0) scale(1.025); }
+}
+
+.liquid-orb-sun {
+  animation: liquid-wave-drift-slow 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.liquid-orb-cool {
+  animation: liquid-wave-drift-mid 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.liquid-wave-slow {
+  animation: liquid-wave-drift-slow 14s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.liquid-wave-mid {
+  animation: liquid-wave-drift-mid 11s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.liquid-wave-fast {
+  animation: liquid-wave-drift-fast 9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* 3D Liquid-Glass Cursive Ink Draw, Sheen & Dissolve */
+@keyframes liquid-word-lifecycle {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@keyframes liquid-ink-stroke {
+  0% {
+    stroke-dashoffset: 920;
+    fill-opacity: 0;
+  }
+  58% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0.72;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+@keyframes liquid-sheen-sweep {
+  0% {
+    transform: skewX(-22deg) translateX(-420px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0;
+  }
+  52% {
+    opacity: 0.92;
+  }
+  82% {
+    transform: skewX(-22deg) translateX(1320px);
+    opacity: 0.15;
+  }
+  100% {
+    transform: skewX(-22deg) translateX(1320px);
+    opacity: 0;
+  }
+}
+
+.animate-liquid-word-lifecycle {
+  animation: liquid-word-lifecycle 1120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center;
+}
+
+.animate-liquid-ink-edge {
+  stroke-dasharray: 920;
+  animation: liquid-ink-stroke 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-liquid-ink-body {
+  stroke-dasharray: 920;
+  animation: liquid-ink-stroke 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-liquid-ink-rim {
+  stroke-dasharray: 920;
+  animation: liquid-ink-stroke 860ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-liquid-sheen {
+  animation: liquid-sheen-sweep 1120ms cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes mac-password-shake {
+  0%, 100% { transform: translateX(0); }
+  14% { transform: translateX(-11px); }
+  28% { transform: translateX(10px); }
+  42% { transform: translateX(-8px); }
+  56% { transform: translateX(7px); }
+  70% { transform: translateX(-4px); }
+  84% { transform: translateX(3px); }
+}
+
+.animate-mac-shake {
+  animation: mac-password-shake 440ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes avatar-idle-bob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2.5px) rotate(0.6deg); }
+}
+
+@keyframes avatar-blink {
+  0%, 44%, 48%, 94%, 98%, 100% { transform: scaleY(1); }
+  46%, 96% { transform: scaleY(0.1); }
+}
+
+@keyframes avatar-happy-nod {
+  0% { transform: translateY(0) scale(1); }
+  25% { transform: translateY(-4px) scale(1.06) rotate(-3deg); }
+  55% { transform: translateY(2px) scale(1.04) rotate(3deg); }
+  80% { transform: translateY(-2px) scale(1.02) rotate(0deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes avatar-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-18deg); }
+  55% { transform: rotate(12deg); }
+  80% { transform: rotate(-10deg); }
+}
+
+.animate-avatar-bob {
+  animation: avatar-idle-bob 3.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-avatar-blink {
+  animation: avatar-blink 4.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-avatar-nod {
+  animation: avatar-happy-nod 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center bottom;
+}
+
+.animate-avatar-wave {
+  animation: avatar-wave 680ms ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mac-window-open,
+  .animate-mac-window-close,
+  .animate-mac-genie-out,
+  .animate-mac-genie-in,
+  .animate-mac-scale-out,
+  .animate-mac-scale-in,
+  .animate-mac-popover,
+  .animate-dock-bounce,
+  .animate-dock-land,
+  .animate-keynote-dissolve,
+  .animate-keynote-push,
+  .animate-keynote-zoom,
+  .animate-siri-orb,
+  .animate-siri-wave,
+  .animate-mac-toast,
+  .liquid-orb-sun,
+  .liquid-orb-cool,
+  .liquid-wave-slow,
+  .liquid-wave-mid,
+  .liquid-wave-fast,
+  .animate-liquid-word-lifecycle,
+  .animate-liquid-ink-edge,
+  .animate-liquid-ink-body,
+  .animate-liquid-ink-rim,
+  .animate-liquid-sheen,
+  .animate-mac-shake,
+  .animate-avatar-bob,
+  .animate-avatar-blink,
+  .animate-avatar-nod,
+  .animate-avatar-wave {
+    animation: none;
+  }
+  .mac-window-geom-transition {
+    transition: none;
+  }
+}
+
+
