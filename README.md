@@ -1,6 +1,6 @@
 # MacOS Sequoia Dummy
 
-A modern macOS-inspired web project built using Google AI Studio.
+A modern macOS-inspired web project..
 
 ## 🌐 About the Project
 
